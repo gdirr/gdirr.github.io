@@ -1,0 +1,892 @@
+/* Layout idea: one source, two outputs. On screen the sections read as one long page;
+   in print each section is one fixed 16:9 slide (1280 x 720). The signal colour means
+   one thing everywhere: the boundary between an agent and the data behind it. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3f5f6;
+  --surface: #ffffff;
+  --ink: #101c2b;
+  --muted: #536171;
+  --line: #cdd5db;
+  --signal: #dc3d12;
+  --signal-ink: #b6300b;
+  --signal-wash: #fbe9e3;
+  --font-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+}
+
+/* --- Base --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+blockquote,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* --- Top bar (screen only) --- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  padding: 0.6rem clamp(16px, 4vw, 40px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.topbar .who {
+  font-weight: 700;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+.topbar nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.topbar nav a:hover {
+  color: var(--ink);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5em 0.95em;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--signal-ink);
+  border-color: var(--signal-ink);
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--quiet:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* --- Slide frame --- */
+
+.slide {
+  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.slide:first-of-type {
+  border-top: 0;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+.foot {
+  display: none;
+}
+
+.head {
+  margin-bottom: 1.7rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-ink);
+  margin-bottom: 0.55rem;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.06rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.stack {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 0.55rem;
+}
+
+.aka {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.45;
+  max-width: 62ch;
+}
+
+.note {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* --- Layout helpers --- */
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.2rem;
+  align-items: start;
+}
+
+.cols--text-wide {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.cols--dia-wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.stackv {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.points li {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line);
+}
+
+.points b {
+  font-weight: 700;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.8rem;
+}
+
+.trio > * {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.trio p {
+  font-size: 0.94rem;
+}
+
+.trio .stack {
+  margin-top: 0;
+}
+
+.trio--four {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.4rem;
+}
+
+.trio--five {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.2rem;
+}
+
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.6rem;
+}
+
+.kpi b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.kpi--hero b {
+  font-size: 5rem;
+  color: var(--signal-ink);
+  letter-spacing: -0.03em;
+}
+
+.kpi--hero span {
+  font-size: 1rem;
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+/* --- Cover --- */
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.cover h1 {
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.cover .role {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0.9rem;
+}
+
+.cover .place {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.cover .claim {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  max-width: 34ch;
+  margin-top: 1.8rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--signal);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.cover .actions {
+  margin-top: 1.8rem;
+}
+
+.portrait {
+  justify-self: end;
+  width: min(100%, 21rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+/* --- Project map --- */
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+}
+
+.map section {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.8rem;
+}
+
+.map .when {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.map ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.96rem;
+}
+
+.map li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+}
+
+.map li a:hover {
+  border-bottom-color: var(--signal);
+}
+
+.map li span {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Tables --- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--signal-wash);
+  color: var(--signal-ink);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* --- Flow diagrams (HTML) --- */
+
+.flow {
+  display: flex;
+  align-items: stretch;
+}
+
+.node {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--surface);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.node b {
+  display: block;
+  font-weight: 700;
+}
+
+.node small {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.node--soft {
+  border-color: var(--line);
+  background: transparent;
+}
+
+.node--gate {
+  border-color: var(--signal);
+  background: var(--signal-wash);
+}
+
+.node--gate small {
+  color: var(--signal-ink);
+}
+
+.arr {
+  flex: 0 0 30px;
+  align-self: center;
+  position: relative;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.arr::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border-left: 8px solid var(--ink);
+  border-top: 4.75px solid transparent;
+  border-bottom: 4.75px solid transparent;
+}
+
+.arr--both::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -4px;
+  border-right: 8px solid var(--ink);
+  border-top: 4.75px solid transparent;
+  border-bottom: 4.75px solid transparent;
+}
+
+.flow-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+
+/* --- SVG diagrams --- */
+
+.dia {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dia text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  fill: var(--ink);
+}
+
+.dia .t-b {
+  font-weight: 700;
+}
+
+.dia .t-mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+
+.dia .t-gate {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  fill: var(--signal-ink);
+}
+
+.dia .bg {
+  fill: var(--paper);
+}
+
+.dia .box {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.dia .box-soft {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.dia .box-gate {
+  fill: var(--signal-wash);
+  stroke: var(--signal);
+  stroke-width: 1.5;
+}
+
+.dia .ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.dia .gate {
+  stroke: var(--signal);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+/* --- Status chips --- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.2em 0.75em;
+  background: var(--surface);
+}
+
+.chip--action {
+  border-color: var(--signal);
+  background: var(--signal-wash);
+  color: var(--signal-ink);
+}
+
+.chip--unknown {
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--muted);
+  background: transparent;
+}
+
+/* --- Quote --- */
+
+blockquote {
+  border-left: 3px solid var(--signal);
+  padding-left: 1.1rem;
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+blockquote footer {
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* --- Stack list --- */
+
+.speclist {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.6rem 1.4rem;
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+.speclist dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.22rem;
+}
+
+.speclist dd {
+  margin: 0;
+}
+
+/* --- Narrow screens --- */
+
+/* Screen only: Chrome evaluates width queries in print against its default paper size. */
+@media screen and (max-width: 760px) {
+  .cols,
+  .cols--text-wide,
+  .cols--dia-wide,
+  .cover-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    justify-self: start;
+    grid-row: 1;
+    width: 9.5rem;
+  }
+
+  /* A three-row sticky bar would cover a fifth of a phone screen. */
+  .topbar nav {
+    display: none;
+  }
+
+  .flow {
+    flex-direction: column;
+  }
+
+  .arr {
+    flex-basis: 24px;
+    width: 1.5px;
+    height: 24px;
+  }
+
+  .arr::after {
+    right: -4px;
+    top: auto;
+    bottom: -1px;
+    border-top: 8px solid var(--ink);
+    border-bottom: 0;
+    border-left: 4.75px solid transparent;
+    border-right: 4.75px solid transparent;
+  }
+
+  .arr--both::before {
+    left: -4px;
+    top: -1px;
+    border-bottom: 8px solid var(--ink);
+    border-top: 0;
+    border-left: 4.75px solid transparent;
+    border-right: 4.75px solid transparent;
+  }
+
+  .dia--wide {
+    min-width: 640px;
+  }
+
+  .speclist {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .speclist dd {
+    margin-bottom: 0.7rem;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- Print: every section is one 1280 x 720 slide --- */
+
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .topbar,
+  .screen-only {
+    display: none !important;
+  }
+
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    padding: 50px 64px 58px;
+    border: 0;
+    overflow: hidden;
+    break-after: page;
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide:last-of-type {
+    break-after: auto;
+  }
+
+  /* Titles sit at the same height on every slide; the body is centred in what remains. */
+  .wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wrap::before,
+  .wrap::after {
+    content: "";
+  }
+
+  .wrap::before {
+    order: 1;
+    flex: 1;
+  }
+
+  .wrap > :last-child {
+    order: 2;
+  }
+
+  .wrap::after {
+    order: 3;
+    flex: 1.7;
+  }
+
+  .trio p {
+    font-size: 1rem;
+  }
+
+  .cover .wrap {
+    display: grid;
+    align-content: center;
+  }
+
+  .cover .wrap::before,
+  .cover .wrap::after {
+    content: none;
+  }
+
+  .head {
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: 2.15rem;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 22px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .cover h1 {
+    font-size: 5rem;
+  }
+
+  .portrait {
+    width: 21rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

@@ -1,20 +1,870 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Guido Dirr</title>
-    <style>
-        html, body {
-          height: 100%;
-          margin: 0;
-        }
-        div {
-          height: 100%;
-        }
-      </style>
-  </head>
-  <body>
-       <div>
-            <iframe height='100%' width='100%' scrolling='no' allowfullscreen webkitallowfullscreen src='./web/viewer.html?file=%2Fassets%2FGDprojects.pdf'></iframe>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guido Dirr – Projects</title>
+  <meta name="description" content="Projects by Guido Dirr, senior software engineer in Basel: AI agent tooling, privacy-preserving access to data, .NET and SQL Server, integration platforms.">
+  <link rel="canonical" href="https://gdirr.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gdirr.github.io/">
+  <meta property="og:title" content="Guido Dirr – Projects">
+  <meta property="og:description" content="AI agent tooling, privacy-preserving access to data, .NET and SQL Server, integration platforms.">
+  <meta property="og:image" content="https://gdirr.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#101c2b"/>
+    </marker>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="who" href="#cover">Guido Dirr</a>
+  <nav aria-label="Sections">
+    <a href="#gateway">AI &amp; agents</a>
+    <a href="#pipeline">Product engineering</a>
+    <a href="#ais">Platforms</a>
+    <a href="#stack">Stack</a>
+  </nav>
+  <a class="button" href="assets/GDprojects.pdf">Download PDF</a>
+</header>
+
+<main>
+
+<!-- 01 Cover -->
+<section class="slide cover" id="cover">
+  <div class="wrap cover-grid">
+    <div>
+      <p class="eyebrow">Projects · 2026</p>
+      <h1>Guido Dirr</h1>
+      <p class="role">Senior Software Engineer · AI &amp; Agentic Engineering</p>
+      <p class="place">Basel, Switzerland</p>
+      <p class="claim">I build the tooling that lets a development team use coding agents on confidential systems. The agents get answers. The data stays where it is.</p>
+      <p class="actions">
+        <a class="button" href="https://www.linkedin.com/in/guido-dirr/">LinkedIn</a>
+        <a class="button button--quiet screen-only" href="assets/GDprojects.pdf">Download as PDF</a>
+      </p>
+    </div>
+    <img class="portrait" src="assets/guido-dirr.jpg" width="640" height="640" alt="Portrait of Guido Dirr">
+  </div>
+</section>
+
+<!-- 02 What I do -->
+<section class="slide" id="focus">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Profile</p>
+      <h2>What I do</h2>
+    </header>
+    <div class="cols">
+      <div class="stackv">
+        <p class="lead">I work where enterprise data, .NET systems and AI agents meet.</p>
+        <p>In 2026 I built the agent tooling for a development team in Swiss healthcare IT: a privacy gateway, an autonomous review agent, a plugin marketplace for engineering standards, and the desktop app that installs and repairs all of it.</p>
+        <p>Before that, at Aquantic and Galenica, I built the Drug Lifecycle module of HCI Insights on my own with React, Next.js and .NET, made the SmartWorld web apps stable and cut one processing run from 45 minutes to 10 seconds.</p>
+        <p>Earlier I built integration and automation platforms at an international IT infrastructure services provider, serving more than 300 customers.</p>
+      </div>
+      <ul class="points">
+        <li><b>Agentic engineering and AI tooling.</b> MCP servers, skills, plugins and hooks for Claude Code and Codex. Headless agents that review pull requests and scope tickets.</li>
+        <li><b>Privacy-preserving AI access to data.</b> Gateways that let an agent check databases, tickets and logs while personal data stays local. Local models in isolated containers.</li>
+        <li><b>Full-stack product engineering.</b> C# from .NET Framework 4.8 to .NET 10: ASP.NET Core, Blazor Server, EF Core, WPF. React and Next.js with a backend for frontend. T-SQL tuning and SSDT.</li>
+        <li><b>Integration and automation.</b> Interfaces between ServiceNow, Remedy, SAP and in-house systems over REST, SOAP, SQL and Kafka. Schedulers, transfer services, deployment agents.</li>
+      </ul>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>02 / 22</span></footer>
+</section>
+
+<!-- 03 Principles -->
+<section class="slide" id="principles">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Approach</p>
+      <h2>How I build with agents</h2>
+    </header>
+    <div class="trio trio--four">
+      <div>
+        <h3>Safety lives in code</h3>
+        <p>A prompt can be talked around. An HTTP client that only knows GET cannot. Hooks stop a risky tool call before it runs.</p>
+        <p class="stack">review agent: GET plus one comment</p>
+      </div>
+      <div>
+        <h3>The model judges, the code states facts</h3>
+        <p>The model describes a table's structure, plans a check or classifies a document. Values, counts and comparisons come from deterministic code.</p>
+        <p class="stack">PDF compare: the model never types a cell</p>
+      </div>
+      <div>
+        <h3>Evidence first</h3>
+        <p>Review findings cite file and line. A status without proof is shown as unknown. Decisions are written down with their date and reason.</p>
+        <p class="stack">17 decision records in one project</p>
+      </div>
+      <div>
+        <h3>Built for a team</h3>
+        <p>A tool that works on one machine is a demo. Plugins, one-click setup and self-repair give every developer the same working setup.</p>
+        <p class="stack">one onboarding pull request per repository</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>03 / 22</span></footer>
+</section>
+
+<!-- 04 Project map -->
+<section class="slide" id="map">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Overview</p>
+      <h2>Projects</h2>
+      <p class="stack">Architecture and implementation by Guido Dirr</p>
+    </header>
+    <div class="map">
+      <section>
+        <h3>AI and agentic engineering</h3>
+        <p class="when">2026</p>
+        <ul>
+          <li><a href="#gateway">Privacy gateway for coding agents <span>05</span></a></li>
+          <li><a href="#review-agent">Autonomous PR review agent <span>07</span></a></li>
+          <li><a href="#plugins">Engineering standards as plugins <span>08</span></a></li>
+          <li><a href="#devhub">DevHub <span>09</span></a></li>
+          <li><a href="#e2e">E2E test platform <span>10</span></a></li>
+          <li><a href="#agent-desk">Skill library, Orbit, AI Workbench <span>11</span></a></li>
+          <li><a href="#small-tools">PDF compare, Tokenize, walkthrough <span>12</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Product engineering</h3>
+        <p class="when">2025 to 2026</p>
+        <ul>
+          <li><a href="#pipeline">Statistics import pipeline <span>13</span></a></li>
+          <li><a href="#sql">SQL Server performance <span>14</span></a></li>
+          <li><a href="#drug-lifecycle">Drug Lifecycle in HCI Insights <span>15</span></a></li>
+          <li><a href="#smartworld">SmartWorld web apps <span>16</span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Integration and automation platforms</h3>
+        <p class="when">Earlier work</p>
+        <ul>
+          <li><a href="#ais">Asset and inventory solution <span>17</span></a></li>
+          <li><a href="#kafka">Kafka consumer and producer <span>18</span></a></li>
+          <li><a href="#scheduler">Scheduler <span>19</span></a></li>
+          <li><a href="#tra">Transfer application <span>20</span></a></li>
+          <li><a href="#automation">Five more automation tools <span>21</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>04 / 22</span></footer>
+</section>
+
+<!-- 05 Privacy gateway -->
+<section class="slide" id="gateway">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Privacy gateway for coding agents <span class="aka">internal name: LocalAI</span></h2>
+      <p class="stack">.NET 10 · ASP.NET Core · MCP C# SDK · T-SQL ScriptDom · llama.cpp · Podman</p>
+    </header>
+    <div class="cols cols--dia-wide">
+      <div class="stackv">
+        <p class="lead">A coding agent is most useful when it can look at the real state of a system. On confidential systems it must not see rows, documents or personal data.</p>
+        <p>The gateway is a local MCP server between the agent and the data. It answers in a closed format. The local model's free text never reaches the remote agent.</p>
+        <p>An agent-written check must be a single SELECT with one result column. It is validated against the parsed syntax tree and the real schema. The host also limits how often the same check may run with different literals, so a value cannot be narrowed down by guessing.</p>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>What the agent receives</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Database</td><td>Schema metadata, and a verdict on a check: <code>Valid</code> <code>Invalid</code> <code>Inconclusive</code></td></tr>
+            <tr><td>Data files</td><td>Column structure, and the same three verdicts</td></tr>
+            <tr><td>Attachments</td><td>A classification, sensitive data: <code>Yes</code> <code>No</code> <code>Unclear</code>. Content only after the developer releases that one file.</td></tr>
+            <tr><td>Tickets</td><td>Text with personal data replaced by placeholders, after the developer approves it in a local window</td></tr>
+            <tr><td>Logs</td><td>Counts per field value, in buckets of 20 or more</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>05 / 22</span></footer>
+</section>
+
+<!-- 06 Privacy gateway architecture -->
+<section class="slide" id="gateway-architecture">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Privacy gateway: architecture</h2>
+    </header>
+    <div class="stackv">
+      <div class="scroll-x">
+        <svg class="dia dia--wide" viewBox="0 0 1100 392" role="img" aria-label="Architecture: the coding agent talks to the gateway host over MCP. Only closed answers cross the gate. The host reaches SQL Server, tickets, logs and approved folders, uses a local model and an OCR worker in isolated containers, and asks the developer for approval.">
+          <rect class="box" x="10" y="130" width="190" height="96" rx="4"/>
+          <text class="t-b" x="26" y="160">Coding agent</text>
+          <text class="t-mono" x="26" y="180">Claude Code · Codex</text>
+          <text class="t-mono" x="26" y="196">remote model</text>
+
+          <line class="gate" x1="262" y1="34" x2="262" y2="376"/>
+          <text class="t-gate" x="262" y="22" text-anchor="middle">GATE · CLOSED ANSWERS ONLY</text>
+
+          <path class="ln" d="M200 158 H321" marker-end="url(#ah)"/>
+          <rect class="bg" x="206" y="139" width="82" height="14"/>
+          <text class="t-mono" x="210" y="149">MCP request</text>
+          <path class="ln" d="M324 200 H203" marker-end="url(#ah)"/>
+          <rect class="bg" x="206" y="209" width="112" height="14"/>
+          <text class="t-mono" x="210" y="219">verdict · schema</text>
+
+          <rect class="box" x="324" y="60" width="300" height="236" rx="4"/>
+          <text class="t-b" x="342" y="90">Gateway host</text>
+          <text class="t-mono" x="342" y="108">localhost · .NET 10 · MCP server</text>
+          <rect class="box-gate" x="342" y="124" width="264" height="44" rx="3"/>
+          <text class="t-b" x="356" y="143">Query guard</text>
+          <text class="t-mono" x="356" y="159">one SELECT, checked against the schema</text>
+          <rect class="box-gate" x="342" y="178" width="264" height="44" rx="3"/>
+          <text class="t-b" x="356" y="197">Result guard</text>
+          <text class="t-mono" x="356" y="213">categories and structure, no values</text>
+          <rect class="box-gate" x="342" y="232" width="264" height="44" rx="3"/>
+          <text class="t-b" x="356" y="251">Release gates</text>
+          <text class="t-mono" x="356" y="267">pseudonymise, then ask the developer</text>
+
+          <path class="ln" d="M624 150 H700"/>
+          <path class="ln" d="M700 45 V243"/>
+          <path class="ln" d="M700 45 H767" marker-end="url(#ah)"/>
+          <path class="ln" d="M700 111 H767" marker-end="url(#ah)"/>
+          <path class="ln" d="M700 177 H767" marker-end="url(#ah)"/>
+          <path class="ln" d="M700 243 H767" marker-end="url(#ah)"/>
+
+          <rect class="box" x="770" y="20" width="320" height="50" rx="4"/>
+          <text class="t-b" x="786" y="41">SQL Server</text>
+          <text class="t-mono" x="786" y="58">read-only · the developer's own identity</text>
+          <rect class="box" x="770" y="86" width="320" height="50" rx="4"/>
+          <text class="t-b" x="786" y="107">Tickets and wiki attachments</text>
+          <text class="t-mono" x="786" y="124">personal data replaced by placeholders</text>
+          <rect class="box" x="770" y="152" width="320" height="50" rx="4"/>
+          <text class="t-b" x="786" y="173">Log server</text>
+          <text class="t-mono" x="786" y="190">counts only, never message text</text>
+          <rect class="box" x="770" y="218" width="320" height="50" rx="4"/>
+          <text class="t-b" x="786" y="239">Approved local folders</text>
+          <text class="t-mono" x="786" y="256">delimited text, spreadsheets, JSON, XML</text>
+
+          <path class="ln" d="M627 262 H680 V328 H767" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <rect class="box" x="770" y="300" width="320" height="56" rx="4"/>
+          <text class="t-b" x="786" y="324">Developer approval window</text>
+          <text class="t-mono" x="786" y="341">ticket text · attachments · new targets</text>
+
+          <path class="ln" d="M396 299 V323" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <path class="ln" d="M552 299 V323" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <rect class="box" x="324" y="326" width="144" height="56" rx="4"/>
+          <text class="t-b" x="336" y="349">Local model</text>
+          <text class="t-mono" x="336" y="366">isolated container</text>
+          <rect class="box" x="480" y="326" width="144" height="56" rx="4"/>
+          <text class="t-b" x="492" y="349">OCR worker</text>
+          <text class="t-mono" x="492" y="366">offline container</text>
+        </svg>
+      </div>
+      <div class="kpis">
+        <p class="kpi"><b>1,500+</b><span>automated tests</span></p>
+        <p class="kpi"><b>17</b><span>dated decision records</span></p>
+        <p class="kpi"><b>5</b><span>source types behind one gate</span></p>
+        <p class="kpi"><b>daily</b><span>use by the development team</span></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>06 / 22</span></footer>
+</section>
+
+<!-- 07 PR review agent -->
+<section class="slide" id="review-agent">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Autonomous PR review agent</h2>
+      <p class="stack">Python 3.12 · SQLite · Podman · Claude Code headless · Bitbucket Data Center</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Assignment detected</b><small>polls pull requests, read-only</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Isolated worktree</b><small>detached at the exact commit</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Headless review</b><small>team review skill with sub-agents</small></div>
+        <span class="arr"></span>
+        <div class="node node--gate"><b>Publisher</b><small>exactly one comment, read back to verify</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Notification</b><small>on the reviewer's desktop</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>Write access is one line of code wide.</b> The HTTP client allows GET requests and one exact comment POST. The access token never reaches the model.</li>
+          <li><b>Several teammates can run it.</b> The first watcher to comment owns the pull request. Duplicates posted in the same instant remove themselves.</li>
+        </ul>
+        <ul class="points">
+          <li><b>It re-reviews with memory.</b> A new round starts only after the threads are resolved and something new arrived. Earlier human answers go back into the review.</li>
+          <li><b>It runs on the existing subscription.</b> When a usage limit hits, the job waits until the reset time without spending a retry. 500+ tests.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>07 / 22</span></footer>
+</section>
+
+<!-- 08 Plugin marketplace -->
+<section class="slide" id="plugins">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Engineering standards as agent plugins</h2>
+      <p class="stack">Claude Code plugin marketplace · Markdown skills · Node.js hooks · PowerShell · main author, teammates contribute</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Marketplace</b><small>11 plugins, one per technology stack</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Every developer machine</b><small>installed at user scope</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Session start</b><small>hooks inject the always-on rules</small></div>
+        <span class="arr"></span>
+        <div class="node node--gate"><b>Before each tool call</b><small>hooks block what must not happen</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Repository</b><small>one marker line selects the stack skills</small></div>
+      </div>
+      <div class="cols cols--text-wide">
+        <ul class="points">
+          <li><b>Coding guidelines the agent actually follows.</b> .NET Framework, modern .NET, ASP.NET, WebForms, WinForms, Angular, Kendo UI, Swagger and SSDT each have their own plugin. A skill loads only when the work calls for it.</li>
+          <li><b>Hard limits are deterministic.</b> Hooks guard database access, ticket text, commit messages, build configuration and pushes. They decide by what a tool call touches.</li>
+          <li><b>Workflows on top.</b> A pull request review with specialised sub-agents for code, security, test gaps and API contracts. Ticket scoping that reads tickets only through the privacy gateway.</li>
+        </ul>
+        <div class="kpis">
+          <p class="kpi"><b>11</b><span>plugins</span></p>
+          <p class="kpi"><b>15</b><span>skills</span></p>
+          <p class="kpi"><b>24</b><span>hooks</span></p>
         </div>
-  </body>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>08 / 22</span></footer>
+</section>
+
+<!-- 09 DevHub -->
+<section class="slide" id="devhub">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>DevHub: team rollout and operations</h2>
+      <p class="stack">.NET 10 · WPF, MVVM · Bitbucket REST · Podman · PowerShell</p>
+    </header>
+    <div class="cols cols--text-wide">
+      <ul class="points">
+        <li><b>One click to a working setup.</b> "Fix now" installs the plugins, tokens and MCP servers, then proves each token against its own server.</li>
+        <li><b>One onboarding pull request per repository,</b> aimed at the right release branch and prepared in an isolated clone.</li>
+        <li><b>A scanner for the whole organisation.</b> A nightly job restores every repository's NuGet packages in isolation and reports their health.</li>
+        <li><b>Self-updating.</b> The app and the tools it manages install new releases from a shared location.</li>
+      </ul>
+      <div class="stackv">
+        <div>
+          <div class="flow">
+            <div class="node"><b>Host</b></div>
+            <span class="arr"></span>
+            <div class="node"><b>Tunnel</b></div>
+            <span class="arr"></span>
+            <div class="node"><b>Relay</b></div>
+            <span class="arr"></span>
+            <div class="node"><b>Model</b></div>
+          </div>
+          <p class="flow-caption">Checked every minute. Only the broken link is restarted.</p>
+        </div>
+        <div>
+          <div class="chips">
+            <span class="chip">OK</span>
+            <span class="chip chip--action">Action needed</span>
+            <span class="chip chip--unknown">Unknown</span>
+          </div>
+          <p class="flow-caption">Status contract: missing evidence never shows as healthy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>09 / 22</span></footer>
+</section>
+
+<!-- 10 E2E test platform -->
+<section class="slide" id="e2e">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering · in progress</p>
+      <h2>E2E test platform</h2>
+      <p class="stack">Playwright · TypeScript · .NET 8 · FlaUI · JSON-RPC · MCP · Claude Code skills</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Product manager</b><small>prose, screenshots or Gherkin</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Draft test case</b><small>LLM writes YAML, schema-checked</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Approval</b><small>the product manager signs off</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Automation</b><small>agent writes it, developer reviews</small></div>
+        <span class="arr"></span>
+        <div class="node node--gate"><b>Test run</b><small>deterministic, no LLM involved</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Report</b><small>step-by-step timeline</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>The model writes tests. It does not run them.</b> Authoring may use an LLM. A run is plain automation and gives the same result every time.</li>
+          <li><b>One test case across two worlds.</b> A single case can start in a web portal with Playwright and finish in a WinForms back office through a FlaUI host.</li>
+        </ul>
+        <ul class="points">
+          <li><b>Real data stays out of the model.</b> Each environment is labelled synthetic or real. On real data the model sees only a safe result, and a leak test enforces that.</li>
+          <li><b>Goal:</b> replace manual regression rounds before each release. Two pilot applications, not yet in production.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>10 / 22</span></footer>
+</section>
+
+<!-- 11 Working with many agents -->
+<section class="slide" id="agent-desk">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Working with many agents at once</h2>
+    </header>
+    <div class="trio">
+      <div>
+        <h3>Skill library</h3>
+        <p class="stack">Claude Code · Codex · PowerShell</p>
+        <p>One source for skills on both platforms. Project memory that survives a session and loses to the code when they disagree. Ticket scoping with a decision page for refinement. A guided pull request walkthrough that records proof in the browser. Token forensics that measure usage.</p>
+      </div>
+      <div>
+        <h3>Orbit, an agent desk</h3>
+        <p class="stack">.NET 10 · WPF · Win32 · Claude Code hooks</p>
+        <p>Runs many parallel agent sessions without losing track. Hook events are matched to the exact terminal window. A card shows when a session waits for you. Global hotkeys jump to the next one. No prompt text is stored.</p>
+      </div>
+      <div>
+        <h3>AI Workbench</h3>
+        <p class="stack">.NET 8 · WPF · Jira, Bitbucket and Bamboo REST</p>
+        <p>One view of the work in flight across repositories, tickets, pull requests, builds and agent sessions. It drafts worklogs and stand-up notes from that evidence for the developer to edit. It reads session metadata only, never conversation text.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>11 / 22</span></footer>
+</section>
+
+<!-- 12 Small tools -->
+<section class="slide" id="small-tools">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">AI and agentic engineering</p>
+      <h2>Small tools, same pattern</h2>
+    </header>
+    <div class="trio">
+      <div>
+        <h3>PDF table compare</h3>
+        <p class="stack">.NET 8 · WPF · PdfPig · ClosedXML · Claude Code headless</p>
+        <p>Compares two versions of a colour-coded PDF table and writes every changed cell to Excel. The model describes the table structure and the legend. The code reads each cell's colour and computes the differences. It replaced a weekly comparison by eye.</p>
+      </div>
+      <div>
+        <h3>Tokenize</h3>
+        <p class="stack">Excel · VBA · Word automation</p>
+        <p>For business users. Marked personal data in a Word document becomes numbered tokens before the text goes to an external AI, and comes back afterwards. The tokenised copy is searched again for leftovers. A pre-check finds identifiers nobody marked.</p>
+      </div>
+      <div>
+        <h3>Code walkthrough <span class="aka">prototype</span></h3>
+        <p class="stack">TypeScript · Claude Agent SDK · MCP · Vite</p>
+        <p>Turns a pull request into a narrated walkthrough. The player highlights code line by line and reads the explanation aloud, next to a flow diagram. A tutor answers questions and jumps to the code it talks about. Exports as one offline HTML file.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>12 / 22</span></footer>
+</section>
+
+<!-- 13 Import pipeline -->
+<section class="slide" id="pipeline">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Product engineering</p>
+      <h2>Statistics import and validation pipeline</h2>
+      <p class="stack">.NET 10 · Blazor Server · EF Core 10 · SQL Server · xUnit · bUnit · Testcontainers</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Encrypted delivery</b><small>PGP · TAR · CSV</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Validate</b><small>format, sender and period</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Link</b><small>against reference data</small></div>
+        <span class="arr"></span>
+        <div class="node node--gate"><b>Quality gates</b><small>thresholds per error category</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>Historize</b><small>into the main table</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>An admin application for healthcare statistics.</b> Many senders deliver encrypted files. The pipeline takes each delivery through fixed stages, and every stage can be inspected.</li>
+          <li><b>Configurable quality gates.</b> Thresholds per error category with their own management screen. A delivery passes, loads partially or is rejected, with a report of the business errors.</li>
+        </ul>
+        <ul class="points">
+          <li><b>Set-based reference data sync.</b> Bulk upserts from two upstream data pools, including tables that reference each other.</li>
+          <li><b>Tested at two levels.</b> Unit and component tests, plus integration tests against a real SQL Server in a container.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>13 / 22</span></footer>
+</section>
+
+<!-- 14 SQL Server -->
+<section class="slide" id="sql">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Product engineering</p>
+      <h2>SQL Server performance and resilience</h2>
+      <p class="stack">T-SQL · SSDT · .NET Framework 4.8 · .NET 8</p>
+    </header>
+    <div class="trio">
+      <div>
+        <h3>Yearly datamart build</h3>
+        <p>Reworked about ten stored procedures that build analytics datamarts. They now aggregate year by year, use statements the engine can run in parallel, and type their temp columns to match the sources. The build needs less memory and less tempdb.</p>
+      </div>
+      <div>
+        <h3>Export that survives its upstream</h3>
+        <p>A business-to-business price export depended on an API that failed now and then. A cache per run, failure isolation per phase and better run logging mean a transient error no longer breaks the export.</p>
+      </div>
+      <div>
+        <h3>Identifier migration</h3>
+        <p>Moved anonymous identifiers to a collision-free scheme and backed it with a unique index, so a duplicate can no longer be written.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>14 / 22</span></footer>
+</section>
+
+<!-- 15 Drug Lifecycle -->
+<section class="slide" id="drug-lifecycle">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Product engineering · Aquantic and Galenica</p>
+      <h2>Drug Lifecycle in HCI Insights <span class="aka">built single-handedly</span></h2>
+      <p class="stack">React · Next.js · Next.js backend for frontend · .NET Web API</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Browser</b><small>React and Next.js, four languages</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node node--gate"><b>Backend for frontend</b><small>Next.js, the only door for the browser</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node"><b>.NET Web API</b><small>versions, prices, limitations</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node node--soft"><b>Drug data</b><small>professional information and price records</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>One module, every layer.</b> Drug Lifecycle is part of HCI Insights, the portal of HCI Solutions. I designed and built its frontend, its backend for frontend and its API.</li>
+          <li><b>Version compare for professional information.</b> Pick two versions of a drug's text. Added passages show in green, removed ones in red, section by section or side by side.</li>
+        </ul>
+        <div class="stackv">
+          <ul class="points">
+            <li><b>Price history and reimbursement limitations.</b> Prices per article over time. Limitations with full-text search, highlighted matches, validity dates and an active or inactive filter.</li>
+          </ul>
+          <p class="actions">
+            <a class="button button--quiet" href="https://www.hcisolutions.ch/hci24Assets/media/shared/hci-insights/drug-lifecycle.mp4">Watch the product video (1:36)</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>15 / 22</span></footer>
+</section>
+
+<!-- 16 SmartWorld web apps -->
+<section class="slide" id="smartworld">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Product engineering · Aquantic and Galenica</p>
+      <h2>SmartWorld web apps: stability and speed</h2>
+      <p class="stack">Web applications · SQL tuning · data access · caching</p>
+    </header>
+    <div class="cols cols--text-wide">
+      <ul class="points">
+        <li><b>A product family between health insurers and pharma companies.</b> Aquantic's SmartWorld web apps carry individual reimbursement cases from the insurer's request to billing, and the repayment claims that follow from price models.</li>
+        <li><b>Stabilised first.</b> I took over further development of several of these apps and made them run reliably before adding to them.</li>
+        <li><b>Queries and indexes.</b> Rewrote the expensive queries and added the indexes they needed.</li>
+        <li><b>Data access in code.</b> Reworked how the applications load and write their data during processing runs.</li>
+        <li><b>Caching.</b> Data that every step needs again is read once and kept.</li>
+      </ul>
+      <div class="kpis">
+        <p class="kpi kpi--hero"><b>270×</b><span>one processing run: from 45 minutes to 10 seconds</span></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>16 / 22</span></footer>
+</section>
+
+<!-- 17 AIS -->
+<section class="slide" id="ais">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Integration and automation platforms</p>
+      <h2>AIS: asset and inventory solution</h2>
+      <p class="stack">ASP.NET · Angular · C# agents · .NET Web API · SQL Server</p>
+    </header>
+    <div class="cols">
+      <ul class="points">
+        <li><b>Inventory for 300+ customers.</b> Hardware and system records from many sources, kept in one place and passed on to the systems that need them.</li>
+        <li><b>Rule-based validation engine.</b> A broken record is corrected automatically or assigned to the team that owns it.</li>
+        <li><b>.NET Web API</b> for data producers and consumers such as Ansible.</li>
+        <li><b>Excel-to-SQL mass loader</b> in the web UI, with procedures that run after each load.</li>
+        <li><b>Scheduled C# agents</b> for integration and validation.</li>
+      </ul>
+      <svg class="dia" viewBox="0 0 600 372" role="img" aria-label="AIS in the centre exchanges data with ITSM platforms, customer CMDBs, automation, finance, an AIOps platform and reporting.">
+        <path class="ln" d="M193 46 L222 150" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M193 186 H222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M193 326 L222 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 46 L378 150" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 186 H378" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 326 L378 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+        <rect class="box-gate" x="225" y="126" width="150" height="120" rx="4"/>
+        <text class="t-b" x="300" y="166" text-anchor="middle">AIS</text>
+        <text x="300" y="186" text-anchor="middle">asset and inventory</text>
+        <text class="t-mono" x="300" y="208" text-anchor="middle">validation engine</text>
+        <text class="t-mono" x="300" y="224" text-anchor="middle">300+ customers</text>
+
+        <rect class="box" x="10" y="16" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="40">ITSM platforms</text>
+        <text class="t-mono" x="24" y="57">ServiceNow, Control Desk</text>
+        <rect class="box" x="10" y="158" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="182">Customer CMDBs</text>
+        <text class="t-mono" x="24" y="199">daily file transfers</text>
+        <rect class="box" x="10" y="300" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="324">Automation</text>
+        <text class="t-mono" x="24" y="341">Ansible via Web API</text>
+
+        <rect class="box" x="410" y="16" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="40">Finance</text>
+        <text class="t-mono" x="424" y="57">capitalisation data</text>
+        <rect class="box" x="410" y="158" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="182">AIOps platform</text>
+        <text class="t-mono" x="424" y="199">Kafka streams</text>
+        <rect class="box" x="410" y="300" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="324">Reporting</text>
+        <text class="t-mono" x="424" y="341">self-service BI</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>17 / 22</span></footer>
+</section>
+
+<!-- 18 Kafka -->
+<section class="slide" id="kafka">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Integration and automation platforms</p>
+      <h2>Kafka consumer and producer</h2>
+      <p class="stack">Python · Kafka · Kubernetes · .NET Web API · SQL Server · GitHub CI/CD</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node"><b>Inventory system</b><small>ETL push and pull</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node"><b>.NET Web API</b><small>consume and produce endpoints</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node node--gate"><b>Two Python extensions</b><small>consumer and producer on Kubernetes</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node"><b>Kafka topics</b><small>inventory items, both directions</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node"><b>AIOps platform</b><small>inventory service</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>Round trip with an external CMDB.</b> One application consumes inventory items from the AIOps platform, the other produces them back, over Kafka streams.</li>
+          <li><b>Certified and always on.</b> Both passed the platform's community engineering certification and ran around the clock as Kubernetes containers.</li>
+        </ul>
+        <blockquote>
+          <p>"Guido implemented the first set of extensions for Inventory Service completed outside of the inventory team which are in production, and are an excellent example of a consumer and producer performing round-trip processing with an external cmdb, adhering to the preferred platform integration patterns."</p>
+          <footer>Principal Architect of the AIOps platform, November 2024</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>18 / 22</span></footer>
+</section>
+
+<!-- 19 Scheduler -->
+<section class="slide" id="scheduler">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Integration and automation platforms</p>
+      <h2>Scheduler</h2>
+      <p class="stack">.NET Windows Service · ASP.NET · WinForms · SQL Server</p>
+    </header>
+    <div class="cols">
+      <ul class="points">
+        <li><b>Runs anything, anywhere.</b> Windows commands, PowerShell scripts, stored procedures and specialised tools across many servers.</li>
+        <li><b>Chains across servers.</b> Command 1 on one server, then command 2 on another.</li>
+        <li><b>Dependencies.</b> A report starts only after its data load succeeded.</li>
+        <li><b>Self-healing.</b> When a failed load succeeds on retry, the whole chain behind it resolves by itself.</li>
+        <li><b>Web dashboard.</b> Search, filter, comment, assign to a team or person, resolve many at once.</li>
+      </ul>
+      <svg class="dia" viewBox="0 0 600 372" role="img" aria-label="The scheduler's central database coordinates application, reporting, ETL, data warehouse and BI servers and feeds a web dashboard.">
+        <path class="ln" d="M193 46 L222 150" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M193 186 H222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M193 326 L222 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 46 L378 150" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 186 H378" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="ln" d="M407 326 L378 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+        <rect class="box-gate" x="225" y="126" width="150" height="120" rx="4"/>
+        <text class="t-b" x="300" y="166" text-anchor="middle">Scheduler</text>
+        <text x="300" y="186" text-anchor="middle">central database</text>
+        <text class="t-mono" x="300" y="208" text-anchor="middle">tasks · dependencies</text>
+        <text class="t-mono" x="300" y="224" text-anchor="middle">run history</text>
+
+        <rect class="box" x="10" y="16" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="40">Application servers</text>
+        <text class="t-mono" x="24" y="57">commands, PowerShell</text>
+        <rect class="box" x="10" y="158" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="182">Reporting server</text>
+        <text class="t-mono" x="24" y="199">report rendering</text>
+        <rect class="box" x="10" y="300" width="180" height="56" rx="4"/>
+        <text class="t-b" x="24" y="324">ETL server</text>
+        <text class="t-mono" x="24" y="341">data loads</text>
+
+        <rect class="box" x="410" y="16" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="40">Data warehouse</text>
+        <text class="t-mono" x="424" y="57">stored procedures</text>
+        <rect class="box" x="410" y="158" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="182">BI server</text>
+        <text class="t-mono" x="424" y="199">specialised tools</text>
+        <rect class="box" x="410" y="300" width="180" height="56" rx="4"/>
+        <text class="t-b" x="424" y="324">Web dashboard</text>
+        <text class="t-mono" x="424" y="341">search, assign, resolve</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>19 / 22</span></footer>
+</section>
+
+<!-- 20 TRA -->
+<section class="slide" id="tra">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Integration and automation platforms</p>
+      <h2>TRA: transfer application</h2>
+      <p class="stack">C# Windows Service · Angular · SFTP · Web API · SMTP</p>
+    </header>
+    <div class="stackv">
+      <div class="flow">
+        <div class="node node--soft"><b>Customer network</b><small>automated input or manual upload</small></div>
+        <span class="arr"></span>
+        <div class="node"><b>TRA service</b><small>chunks and encrypts the file</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node node--gate"><b>Network boundary</b><small>SFTP · Web API · SMTP</small></div>
+        <span class="arr arr--both"></span>
+        <div class="node"><b>TRA service</b><small>reassembles from metadata</small></div>
+        <span class="arr"></span>
+        <div class="node node--soft"><b>Internal network</b><small>follow-up task starts by itself</small></div>
+      </div>
+      <div class="cols">
+        <ul class="points">
+          <li><b>Automated transfers between isolated networks.</b> Files move between customer environments and internal networks that cannot reach each other directly.</li>
+          <li><b>Any file size.</b> A file is chunked, encrypted and sent. The receiving instance rebuilds it from metadata and can trigger the next task.</li>
+        </ul>
+        <ul class="points">
+          <li><b>Three channels.</b> SFTP, Web API or SMTP, depending on what the network allows.</li>
+          <li><b>Example.</b> A customer's inventory export arrives daily, is transferred, imported, enriched by rules and passed on to the next system without anyone touching it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>20 / 22</span></footer>
+</section>
+
+<!-- 21 More automation -->
+<section class="slide" id="automation">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Integration and automation platforms</p>
+      <h2>Five more automation tools</h2>
+    </header>
+    <div class="trio trio--five">
+      <div>
+        <h3>APIMAN</h3>
+        <p class="stack">C# agent · SQL · JSON · XML</p>
+        <p>An integration framework. SQL jobs prepare inserts, updates and deletes. The agent uploads them to systems such as ServiceNow, tracks each upload and raises a mail or ticket on failure.</p>
+      </div>
+      <div>
+        <h3>Deployer</h3>
+        <p class="stack">C# agent · SQL</p>
+        <p>An agent on every server polls a central database for jobs. It starts and stops services, deploys files and runs command chains. It rotates service passwords and shuts environments down for patch windows.</p>
+      </div>
+      <div>
+        <h3>Database variance tool</h3>
+        <p class="stack">SQL · ETL · ASP.NET</p>
+        <p>Compares the same entities across five asset systems, field by field, and triggers corrections. A wizard picks the reference system and the ones to compare.</p>
+      </div>
+      <div>
+        <h3>ShareApp</h3>
+        <p class="stack">WinForms · .NET API · SignalR</p>
+        <p>File transfer between servers for about 20 developers after copying over remote desktop was disabled. Live progress over SignalR.</p>
+      </div>
+      <div>
+        <h3>Selenium robots</h3>
+        <p class="stack">C# · Python · Selenium</p>
+        <p>Integration tests, data feeds through complex web forms, SharePoint automation and system warm-up before the working day.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>21 / 22</span></footer>
+</section>
+
+<!-- 22 Stack and certifications -->
+<section class="slide" id="stack">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Summary</p>
+      <h2>Stack and certifications</h2>
+    </header>
+    <div class="cols cols--text-wide">
+      <dl class="speclist">
+        <dt>AI and agents</dt>
+        <dd>Claude Code, Claude Agent SDK, Codex, Model Context Protocol, skills, plugins and hooks, local models with llama.cpp, Podman</dd>
+        <dt>Backend</dt>
+        <dd>C#, .NET 10 and 8, .NET Framework 4.8, ASP.NET Core, Blazor Server, EF Core, WPF, WinForms, Python, TypeScript and Node.js</dd>
+        <dt>Data</dt>
+        <dd>SQL Server, T-SQL tuning, SSDT, ETL, Kafka</dd>
+        <dt>Frontend</dt>
+        <dd>React, Next.js, Angular, Blazor, ASP.NET MVC, Kendo UI, DevExpress</dd>
+        <dt>Quality</dt>
+        <dd>xUnit, bUnit, Testcontainers, Playwright, FlaUI, SonarQube</dd>
+        <dt>Delivery</dt>
+        <dd>Bitbucket, Bamboo, GitHub, Kubernetes, PowerShell</dd>
+      </dl>
+      <div class="stackv">
+        <ul class="points">
+          <li><b>Microsoft Certified:</b> Azure AI Engineer Associate</li>
+          <li><b>Microsoft Certified:</b> Azure Data Engineer Associate</li>
+        </ul>
+        <p class="actions">
+          <a class="button" href="https://www.linkedin.com/in/guido-dirr/">Guido Dirr on LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>GUIDO DIRR · PROJECTS</span><span>22 / 22</span></footer>
+</section>
+
+</main>
+
+</body>
 </html>
